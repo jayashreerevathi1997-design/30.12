@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Tasks</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .task {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .task h3 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        button {
+            padding: 8px 16px;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+            background-color: #007bff;
+            color: white;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        input[type="text"], input[type="email"] {
+            padding: 8px;
+            margin: 5px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+        }
+
+        /* Task 1 */
+        #myName {
+            font-size: 24px;
+            cursor: pointer;
+            display: inline-block;
+            padding: 10px;
+        }
+
+        /* Task 4 */
+        #colorDiv {
+            width: 200px;
+            height: 100px;
+            background-color: #3498db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: background-color 0.3s;
+        }
+
+        /* Task 6 */
+        #toggleImage {
+            width: 150px;
+            height: 100px;
+            background-color: #e74c3c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        /* Task 8 - Styled Unordered List */
+        #styledList {
+            list-style-type: square;
+            background-color: #f9f9f9;
+            padding: 20px 40px;
+            border-left: 4px solid #007bff;
+        }
+        #styledList li {
+            padding: 8px 0;
+            color: #333;
+            border-bottom: 1px dashed #ddd;
+        }
+        #styledList li:last-child {
+            border-bottom: none;
+        }
+        #styledList li:hover {
+            color: #007bff;
+        }
+
+        /* Task 15 - Card Layout */
+        .card {
+            width: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            background: white;
+        }
+        .card-image {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+        }
+        .card-content {
+            padding: 15px;
+        }
+        .card-content h4 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        .card-content p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+        }
+        .card-button {
+            width: calc(100% - 30px);
+            margin: 0 15px 15px 15px;
+        }
+
+        /* Task 20 - Dropdown */
+        select {
+            padding: 8px;
+            margin: 5px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+        }
+
+        /* Task 23 - Multiple CSS classes */
+        .bold { font-weight: bold; }
+        .italic { font-style: italic; }
+        .underline { text-decoration: underline; }
+        .highlight { background-color: yellow; }
+
+        /* Task 24 - Footer */
+        .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .footer a {
+            color: #007bff;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+        /* Task 27 - Clickable list */
+        #clickableList li {
+            cursor: pointer;
+            padding: 10px;
+            background: #f0f0f0;
+            margin: 5px 0;
+            border-radius: 4px;
+        }
+        #clickableList li:hover {
+            background: #e0e0e0;
+        }
+
+        /* Task 28 - Error message */
+        .error { color: #e74c3c; font-size: 14px; }
+        .success { color: #2ecc71; font-size: 14px; }
+
+        /* Task 29 - CSS Grid Layout */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            padding: 10px;
+        }
+        .grid-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        /* Task 34 - Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 400px;
+            text-align: center;
+        }
+        .modal-box h2 { margin-top: 0; }
+
+        /* Task 36 - Image display */
+        .image-display {
+            width: 200px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 50px;
+        }
+
+        /* Task 37 - Menu */
+        .menu {
+            display: flex;
+            gap: 0;
+            background: #333;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .menu-item {
+            padding: 15px 25px;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .menu-item:hover {
+            background: #555;
+        }
+        .menu-item.active {
+            background: #007bff;
+        }
+
+        /* Task 39 - Warning */
+        .warning { color: #f39c12; font-size: 14px; }
+
+        /* Input for password */
+        input[type="password"] {
+            padding: 8px;
+            margin: 5px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+        }
+        input[type="number"] {
+            padding: 8px;
+            margin: 5px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Tasks</h1>
+
+    <!-- Task 1: Name that changes color when clicked -->
+    <div class="task">
+        <h3>Task 1: Click to Change Color</h3>
+        <p id="myName" onclick="changeNameColor()">Jayashree</p>
+    </div>
+
+    <!-- Task 2: Two buttons with different messages -->
+    <div class="task">
+        <h3>Task 2: Two Buttons with Different Messages</h3>
+        <button onclick="showMessage1()">Button 1</button>
+        <button onclick="showMessage2()">Button 2</button>
+        <p id="messageDisplay"></p>
+    </div>
+
+    <!-- Task 3: Input field and display value -->
+    <div class="task">
+        <h3>Task 3: Display Input Value</h3>
+        <input type="text" id="inputField" placeholder="Enter something...">
+        <button onclick="displayInputValue()">Show Value</button>
+        <p id="inputDisplay"></p>
+    </div>
+
+    <!-- Task 4: Change background color on mouse enter -->
+    <div class="task">
+        <h3>Task 4: Hover to Change Background</h3>
+        <div id="colorDiv" onmouseenter="changeBackground()" onmouseleave="resetBackground()">
+            Hover over me!
+        </div>
+    </div>
+
+    <!-- Task 5: Form with reset -->
+    <div class="task">
+        <h3>Task 5: Form with Reset Button</h3>
+        <form id="myForm">
+            <input type="text" id="field1" placeholder="Field 1"><br><br>
+            <input type="text" id="field2" placeholder="Field 2"><br><br>
+            <button type="button" onclick="resetForm()">Reset Form</button>
+        </form>
+    </div>
+
+    <!-- Task 6: Show/Hide Image -->
+    <div class="task">
+        <h3>Task 6: Show/Hide Image</h3>
+        <button onclick="showImage()">Show Image</button>
+        <button onclick="hideImage()">Hide Image</button>
+        <br><br>
+        <div id="toggleImage">Image Placeholder</div>
+    </div>
+
+    <!-- Task 7: Make text bold -->
+    <div class="task">
+        <h3>Task 7: Make Text Bold</h3>
+        <p id="normalText">This is normal text. Click the button to make it bold.</p>
+        <button onclick="makeBold()">Make Bold</button>
+    </div>
+
+    <!-- Task 8: Styled Unordered List -->
+    <div class="task">
+        <h3>Task 8: Styled Unordered List</h3>
+        <ul id="styledList">
+            <li>First Item</li>
+            <li>Second Item</li>
+            <li>Third Item</li>
+            <li>Fourth Item</li>
+            <li>Fifth Item</li>
+        </ul>
+    </div>
+
+    <!-- Task 9: Character counter -->
+    <div class="task">
+        <h3>Task 9: Character Counter</h3>
+        <input type="text" id="charInput" onkeyup="countCharacters()" placeholder="Type here...">
+        <p>Characters typed: <span id="charCount">0</span></p>
+    </div>
+
+    <!-- Task 10: Toggle text visibility -->
+    <div class="task">
+        <h3>Task 10: Toggle Text Visibility</h3>
+        <button onclick="toggleText()">Toggle Text</button>
+        <p id="togglePara">This text can be toggled!</p>
+    </div>
+
+    <!-- Task 11: Border color on focus -->
+    <div class="task">
+        <h3>Task 11: Border Color on Focus</h3>
+        <input type="text" id="focusInput" onfocus="changeBorder()" onblur="resetBorder()" placeholder="Click to focus...">
+    </div>
+
+    <!-- Task 12: Display today's day -->
+    <div class="task">
+        <h3>Task 12: Today's Day</h3>
+        <p>Today is: <strong id="todayDay"></strong></p>
+    </div>
+
+    <!-- Task 13: Checkbox to enable button -->
+    <div class="task">
+        <h3>Task 13: Checkbox to Enable Button</h3>
+        <input type="checkbox" id="agreeCheckbox" onchange="toggleButton()">
+        <label for="agreeCheckbox">I agree to the terms</label><br><br>
+        <button id="submitBtn" disabled>Submit</button>
+    </div>
+
+    <!-- Task 14: Change font family -->
+    <div class="task">
+        <h3>Task 14: Change Font Family</h3>
+        <p id="fontText">This text will change font.</p>
+        <button onclick="changeFont('Arial')">Arial</button>
+        <button onclick="changeFont('Georgia')">Georgia</button>
+        <button onclick="changeFont('Courier New')">Courier</button>
+        <button onclick="changeFont('Times New Roman')">Times</button>
+    </div>
+
+    <!-- Task 15: Card Layout -->
+    <div class="task">
+        <h3>Task 15: Card Layout</h3>
+        <div class="card">
+            <div class="card-image">🎨</div>
+            <div class="card-content">
+                <h4>Beautiful Card</h4>
+                <p>This is a simple card layout created with HTML and CSS.</p>
+            </div>
+            <button class="card-button">Learn More</button>
+        </div>
+    </div>
+
+    <!-- Task 16: Confirmation before submit -->
+    <div class="task">
+        <h3>Task 16: Confirmation Before Submit</h3>
+        <form id="confirmForm" onsubmit="return confirmSubmit()">
+            <input type="text" placeholder="Enter your name"><br><br>
+            <button type="submit">Submit Form</button>
+        </form>
+    </div>
+
+    <!-- Task 17: Change value based on another input -->
+    <div class="task">
+        <h3>Task 17: Copy Value to Another Field</h3>
+        <input type="text" id="sourceInput" oninput="copyValue()" placeholder="Type here...">
+        <input type="text" id="targetInput" placeholder="Value appears here..." readonly>
+    </div>
+
+    <!-- Task 18: Clear paragraph content -->
+    <div class="task">
+        <h3>Task 18: Clear Paragraph Content</h3>
+        <p id="clearablePara">This paragraph content will be cleared when you click the button below.</p>
+        <button onclick="clearParagraph()">Clear Content</button>
+    </div>
+
+    <!-- Task 19: Even or Odd -->
+    <div class="task">
+        <h3>Task 19: Even or Odd Checker</h3>
+        <input type="number" id="numberInput" placeholder="Enter a number">
+        <button onclick="checkEvenOdd()">Check</button>
+        <p id="evenOddResult"></p>
+    </div>
+
+    <!-- Task 20: Dropdown to change background -->
+    <div class="task">
+        <h3>Task 20: Change Background with Dropdown</h3>
+        <select id="bgColorSelect" onchange="changePageBackground()">
+            <option value="#f5f5f5">Default (Gray)</option>
+            <option value="#ffe6e6">Light Red</option>
+            <option value="#e6ffe6">Light Green</option>
+            <option value="#e6e6ff">Light Blue</option>
+            <option value="#fff9e6">Light Yellow</option>
+        </select>
+    </div>
+
+    <!-- Task 21: String length -->
+    <div class="task">
+        <h3>Task 21: String Length</h3>
+        <input type="text" id="stringInput" placeholder="Enter a string">
+        <button onclick="showStringLength()">Get Length</button>
+        <p id="stringLengthResult"></p>
+    </div>
+
+    <!-- Task 22: Disabled submit button -->
+    <div class="task">
+        <h3>Task 22: Disabled Submit Button</h3>
+        <input type="text" id="enableInput" oninput="enableSubmitButton()" placeholder="Type to enable button...">
+        <button id="disabledSubmit" disabled>Submit</button>
+    </div>
+
+    <!-- Task 23: Add multiple CSS classes -->
+    <div class="task">
+        <h3>Task 23: Add Multiple CSS Classes</h3>
+        <p id="multiClassText">This text will get multiple styles.</p>
+        <button onclick="addMultipleClasses()">Add Classes</button>
+        <button onclick="removeMultipleClasses()">Remove Classes</button>
+    </div>
+
+    <!-- Task 24: Simple Footer -->
+    <div class="task">
+        <h3>Task 24: Simple Footer</h3>
+        <div class="footer">
+            <p>&copy; 2024 Jayashree. All rights reserved.</p>
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </div>
+    </div>
+
+    <!-- Task 25: Message on page load -->
+    <div class="task">
+        <h3>Task 25: Page Load Message</h3>
+        <p id="loadMessage">Waiting for page load message...</p>
+    </div>
+
+    <!-- Task 26: Validate only numbers -->
+    <div class="task">
+        <h3>Task 26: Numbers Only Validation</h3>
+        <form onsubmit="return validateNumbers()">
+            <input type="text" id="numbersOnly" placeholder="Enter numbers only">
+            <button type="submit">Submit</button>
+            <p id="numberValidation"></p>
+        </form>
+    </div>
+
+    <!-- Task 27: Clickable list to remove items -->
+    <div class="task">
+        <h3>Task 27: Click to Remove List Item</h3>
+        <ul id="clickableList">
+            <li onclick="removeItem(this)">Item 1 (click to remove)</li>
+            <li onclick="removeItem(this)">Item 2 (click to remove)</li>
+            <li onclick="removeItem(this)">Item 3 (click to remove)</li>
+            <li onclick="removeItem(this)">Item 4 (click to remove)</li>
+        </ul>
+    </div>
+
+    <!-- Task 28: Password length validation -->
+    <div class="task">
+        <h3>Task 28: Password Length Validation</h3>
+        <input type="password" id="passwordCheck" oninput="checkPasswordLength()" placeholder="Enter password">
+        <p id="passwordMessage"></p>
+    </div>
+
+    <!-- Task 29: CSS Grid Layout -->
+    <div class="task">
+        <h3>Task 29: CSS Grid Layout</h3>
+        <div class="grid-container">
+            <div class="grid-item">1</div>
+            <div class="grid-item">2</div>
+            <div class="grid-item">3</div>
+            <div class="grid-item">4</div>
+            <div class="grid-item">5</div>
+            <div class="grid-item">6</div>
+        </div>
+    </div>
+
+    <!-- Task 30: Change multiple elements -->
+    <div class="task">
+        <h3>Task 30: Change Multiple Elements</h3>
+        <p class="changeMe">Paragraph 1</p>
+        <p class="changeMe">Paragraph 2</p>
+        <p class="changeMe">Paragraph 3</p>
+        <button onclick="changeMultipleElements()">Style All</button>
+        <button onclick="resetMultipleElements()">Reset All</button>
+    </div>
+
+    <!-- Task 31: localStorage username -->
+    <div class="task">
+        <h3>Task 31: Store Username in localStorage</h3>
+        <input type="text" id="usernameInput" placeholder="Enter username">
+        <button onclick="saveUsername()">Save</button>
+        <button onclick="clearUsername()">Clear</button>
+        <p>Stored username: <strong id="storedUsername">None</strong></p>
+    </div>
+
+    <!-- Task 32: Disable right-click -->
+    <div class="task">
+        <h3>Task 32: Disable Right-Click</h3>
+        <div id="noRightClick" style="padding: 20px; background: #f0f0f0; border-radius: 8px;">
+            Right-click is disabled on this area. Try it!
+        </div>
+    </div>
+
+    <!-- Task 33: Count vowels -->
+    <div class="task">
+        <h3>Task 33: Count Vowels</h3>
+        <input type="text" id="vowelInput" placeholder="Enter text">
+        <button onclick="countVowels()">Count Vowels</button>
+        <p id="vowelCount"></p>
+    </div>
+
+    <!-- Task 34: Modal Box -->
+    <div class="task">
+        <h3>Task 34: Modal Box</h3>
+        <button onclick="openModal()">Open Modal</button>
+    </div>
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <h2>Modal Title</h2>
+            <p>This is a simple modal box created with HTML, CSS, and JavaScript.</p>
+            <button onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Task 35: Sort numbers -->
+    <div class="task">
+        <h3>Task 35: Sort Numbers</h3>
+        <input type="text" id="numbersToSort" placeholder="Enter numbers (comma separated)">
+        <button onclick="sortNumbers()">Sort</button>
+        <p id="sortedNumbers"></p>
+    </div>
+
+    <!-- Task 36: Change image based on dropdown -->
+    <div class="task">
+        <h3>Task 36: Change Image from Dropdown</h3>
+        <select id="imageSelect" onchange="changeImage()">
+            <option value="none">Select an image</option>
+            <option value="sun">Sun</option>
+            <option value="moon">Moon</option>
+            <option value="star">Star</option>
+            <option value="heart">Heart</option>
+        </select>
+        <div class="image-display" id="imageDisplay">?</div>
+    </div>
+
+    <!-- Task 37: Highlight active menu -->
+    <div class="task">
+        <h3>Task 37: Active Menu Highlight</h3>
+        <div class="menu">
+            <div class="menu-item active" onclick="setActiveMenu(this)">Home</div>
+            <div class="menu-item" onclick="setActiveMenu(this)">About</div>
+            <div class="menu-item" onclick="setActiveMenu(this)">Services</div>
+            <div class="menu-item" onclick="setActiveMenu(this)">Contact</div>
+        </div>
+    </div>
+
+    <!-- Task 38: Password match validation -->
+    <div class="task">
+        <h3>Task 38: Password Match Validation</h3>
+        <input type="password" id="password1" placeholder="Enter password"><br><br>
+        <input type="password" id="password2" oninput="checkPasswordMatch()" placeholder="Confirm password">
+        <p id="matchMessage"></p>
+    </div>
+
+    <!-- Task 39: Warning for input length -->
+    <div class="task">
+        <h3>Task 39: Input Length Warning (Max 20 chars)</h3>
+        <input type="text" id="limitedInput" oninput="checkInputLimit()" placeholder="Type here..." maxlength="25">
+        <p id="limitWarning"></p>
+    </div>
+
+    <script>
+        // Task 1: Change name color
+        function changeNameColor() {
+            const colors = ['#e74c3c', '#3498db', '#2ecc71', '#9b59b6', '#f39c12', '#1abc9c'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            document.getElementById('myName').style.color = randomColor;
+        }
+
+        // Task 2: Show different messages
+        function showMessage1() {
+            document.getElementById('messageDisplay').textContent = 'Hello! You clicked Button 1!';
+        }
+        function showMessage2() {
+            document.getElementById('messageDisplay').textContent = 'Hi there! You clicked Button 2!';
+        }
+
+        // Task 3: Display input value
+        function displayInputValue() {
+            const value = document.getElementById('inputField').value;
+            document.getElementById('inputDisplay').textContent = 'You entered: ' + value;
+        }
+
+        // Task 4: Change background on hover
+        function changeBackground() {
+            document.getElementById('colorDiv').style.backgroundColor = '#e74c3c';
+        }
+        function resetBackground() {
+            document.getElementById('colorDiv').style.backgroundColor = '#3498db';
+        }
+
+        // Task 5: Reset form
+        function resetForm() {
+            document.getElementById('myForm').reset();
+        }
+
+        // Task 6: Show/Hide image
+        function showImage() {
+            document.getElementById('toggleImage').style.display = 'flex';
+        }
+        function hideImage() {
+            document.getElementById('toggleImage').style.display = 'none';
+        }
+
+        // Task 7: Make text bold
+        function makeBold() {
+            document.getElementById('normalText').style.fontWeight = 'bold';
+        }
+
+        // Task 9: Count characters
+        function countCharacters() {
+            const count = document.getElementById('charInput').value.length;
+            document.getElementById('charCount').textContent = count;
+        }
+
+        // Task 10: Toggle text visibility
+        function toggleText() {
+            const para = document.getElementById('togglePara');
+            if (para.style.display === 'none') {
+                para.style.display = 'block';
+            } else {
+                para.style.display = 'none';
+            }
+        }
+
+        // Task 11: Border color on focus
+        function changeBorder() {
+            document.getElementById('focusInput').style.borderColor = '#007bff';
+        }
+        function resetBorder() {
+            document.getElementById('focusInput').style.borderColor = '#ddd';
+        }
+
+        // Task 12: Display today's day
+        const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const today = new Date();
+        document.getElementById('todayDay').textContent = days[today.getDay()];
+
+        // Task 13: Toggle button based on checkbox
+        function toggleButton() {
+            const checkbox = document.getElementById('agreeCheckbox');
+            const button = document.getElementById('submitBtn');
+            button.disabled = !checkbox.checked;
+        }
+
+        // Task 14: Change font family
+        function changeFont(font) {
+            document.getElementById('fontText').style.fontFamily = font;
+        }
+
+        // Task 16: Confirmation before submit
+        function confirmSubmit() {
+            return confirm('Are you sure you want to submit this form?');
+        }
+
+        // Task 17: Copy value to another field
+        function copyValue() {
+            const sourceValue = document.getElementById('sourceInput').value;
+            document.getElementById('targetInput').value = sourceValue.toUpperCase();
+        }
+
+        // Task 18: Clear paragraph content
+        function clearParagraph() {
+            document.getElementById('clearablePara').textContent = '';
+        }
+
+        // Task 19: Check even or odd
+        function checkEvenOdd() {
+            const num = parseInt(document.getElementById('numberInput').value);
+            if (isNaN(num)) {
+                document.getElementById('evenOddResult').textContent = 'Please enter a valid number!';
+            } else if (num % 2 === 0) {
+                document.getElementById('evenOddResult').textContent = num + ' is Even';
+            } else {
+                document.getElementById('evenOddResult').textContent = num + ' is Odd';
+            }
+        }
+
+        // Task 20: Change page background
+        function changePageBackground() {
+            const color = document.getElementById('bgColorSelect').value;
+            document.body.style.backgroundColor = color;
+        }
+
+        // Task 21: Show string length
+        function showStringLength() {
+            const str = document.getElementById('stringInput').value;
+            document.getElementById('stringLengthResult').textContent = 'Length: ' + str.length + ' characters';
+        }
+
+        // Task 22: Enable submit button
+        function enableSubmitButton() {
+            const input = document.getElementById('enableInput').value;
+            document.getElementById('disabledSubmit').disabled = input.length === 0;
+        }
+
+        // Task 23: Add multiple CSS classes
+        function addMultipleClasses() {
+            const element = document.getElementById('multiClassText');
+            element.classList.add('bold', 'italic', 'underline', 'highlight');
+        }
+        function removeMultipleClasses() {
+            const element = document.getElementById('multiClassText');
+            element.classList.remove('bold', 'italic', 'underline', 'highlight');
+        }
+
+        // Task 25: Message on page load
+        window.onload = function() {
+            document.getElementById('loadMessage').textContent = 'Page has finished loading!';
+            // Task 31: Load stored username
+            const storedUser = localStorage.getItem('username');
+            if (storedUser) {
+                document.getElementById('storedUsername').textContent = storedUser;
+            }
+        };
+
+        // Task 26: Validate only numbers
+        function validateNumbers() {
+            const value = document.getElementById('numbersOnly').value;
+            const regex = /^[0-9]+$/;
+            if (regex.test(value)) {
+                document.getElementById('numberValidation').innerHTML = '<span class="success">Valid! Only numbers entered.</span>';
+                return false;
+            } else {
+                document.getElementById('numberValidation').innerHTML = '<span class="error">Invalid! Please enter numbers only.</span>';
+                return false;
+            }
+        }
+
+        // Task 27: Remove list item
+        function removeItem(item) {
+            item.remove();
+        }
+
+        // Task 28: Check password length
+        function checkPasswordLength() {
+            const password = document.getElementById('passwordCheck').value;
+            if (password.length < 8) {
+                document.getElementById('passwordMessage').innerHTML = '<span class="error">Password must be at least 8 characters!</span>';
+            } else {
+                document.getElementById('passwordMessage').innerHTML = '<span class="success">Password length is good!</span>';
+            }
+        }
+
+        // Task 30: Change multiple elements
+        function changeMultipleElements() {
+            const elements = document.querySelectorAll('.changeMe');
+            elements.forEach(el => {
+                el.style.color = '#007bff';
+                el.style.fontWeight = 'bold';
+                el.style.backgroundColor = '#e6f2ff';
+                el.style.padding = '10px';
+                el.style.borderRadius = '4px';
+            });
+        }
+        function resetMultipleElements() {
+            const elements = document.querySelectorAll('.changeMe');
+            elements.forEach(el => {
+                el.style.color = '';
+                el.style.fontWeight = '';
+                el.style.backgroundColor = '';
+                el.style.padding = '';
+                el.style.borderRadius = '';
+            });
+        }
+
+        // Task 31: localStorage username
+        function saveUsername() {
+            const username = document.getElementById('usernameInput').value;
+            if (username) {
+                localStorage.setItem('username', username);
+                document.getElementById('storedUsername').textContent = username;
+            }
+        }
+        function clearUsername() {
+            localStorage.removeItem('username');
+            document.getElementById('storedUsername').textContent = 'None';
+            document.getElementById('usernameInput').value = '';
+        }
+
+        // Task 32: Disable right-click
+        document.getElementById('noRightClick').addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            alert('Right-click is disabled on this area!');
+        });
+
+        // Task 33: Count vowels
+        function countVowels() {
+            const text = document.getElementById('vowelInput').value.toLowerCase();
+            const vowels = text.match(/[aeiou]/g);
+            const count = vowels ? vowels.length : 0;
+            document.getElementById('vowelCount').textContent = 'Number of vowels: ' + count;
+        }
+
+        // Task 34: Modal functions
+        function openModal() {
+            document.getElementById('modalOverlay').style.display = 'flex';
+        }
+        function closeModal() {
+            document.getElementById('modalOverlay').style.display = 'none';
+        }
+
+        // Task 35: Sort numbers
+        function sortNumbers() {
+            const input = document.getElementById('numbersToSort').value;
+            const numbers = input.split(',').map(n => parseFloat(n.trim())).filter(n => !isNaN(n));
+            const sorted = numbers.sort((a, b) => a - b);
+            document.getElementById('sortedNumbers').textContent = 'Sorted: ' + sorted.join(', ');
+        }
+
+        // Task 36: Change image based on dropdown
+        function changeImage() {
+            const selection = document.getElementById('imageSelect').value;
+            const display = document.getElementById('imageDisplay');
+            const images = {
+                'none': '?',
+                'sun': '☀️',
+                'moon': '🌙',
+                'star': '⭐',
+                'heart': '❤️'
+            };
+            display.textContent = images[selection];
+        }
+
+        // Task 37: Highlight active menu
+        function setActiveMenu(element) {
+            const menuItems = document.querySelectorAll('.menu-item');
+            menuItems.forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // Task 38: Password match validation
+        function checkPasswordMatch() {
+            const pass1 = document.getElementById('password1').value;
+            const pass2 = document.getElementById('password2').value;
+            if (pass2.length === 0) {
+                document.getElementById('matchMessage').textContent = '';
+            } else if (pass1 === pass2) {
+                document.getElementById('matchMessage').innerHTML = '<span class="success">Passwords match!</span>';
+            } else {
+                document.getElementById('matchMessage').innerHTML = '<span class="error">Passwords do not match!</span>';
+            }
+        }
+
+        // Task 39: Input length warning
+        function checkInputLimit() {
+            const input = document.getElementById('limitedInput').value;
+            const limit = 20;
+            if (input.length > limit) {
+                document.getElementById('limitWarning').innerHTML = '<span class="warning">Warning: You have exceeded ' + limit + ' characters! (' + input.length + ' chars)</span>';
+            } else if (input.length >= limit - 5) {
+                document.getElementById('limitWarning').innerHTML = '<span class="warning">Approaching limit: ' + input.length + '/' + limit + ' characters</span>';
+            } else {
+                document.getElementById('limitWarning').textContent = input.length + '/' + limit + ' characters';
+            }
+        }
+    </script>
+</body>
+</html>
